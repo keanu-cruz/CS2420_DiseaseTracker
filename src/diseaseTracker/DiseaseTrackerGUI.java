@@ -5,6 +5,11 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
+/**
+ * Main application GUI loader
+ *
+ * @author Keanu Cruz + Caliana Caldwell
+ */
 public class DiseaseTrackerGUI extends Application {
 
 	@Override

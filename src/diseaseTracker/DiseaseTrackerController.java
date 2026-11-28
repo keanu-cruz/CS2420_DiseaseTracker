@@ -4,6 +4,12 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
 
+/**
+ * Controls functionality between classes and DiseaseTrackerGUI
+ *
+ * @author Keanu Cruz + Caliana Caldwell
+ *
+ */
 public class DiseaseTrackerController {
 
 	@FXML
