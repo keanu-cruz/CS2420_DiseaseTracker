@@ -68,7 +68,7 @@
 										</Label>
 									</bottom>
 									<center>
-										<Label text="100" textFill="#46afff" BorderPane.alignment="CENTER">
+										<Label fx:id="statsSusceptibleLabel" text="N/A" textFill="#46afff" BorderPane.alignment="CENTER">
 											<font>
 												<Font size="36.0" />
 											</font>
@@ -89,7 +89,7 @@
 								</BorderPane>
 								<BorderPane fx:id="statBox2" prefHeight="200.0" prefWidth="200.0" styleClass="stats-box" GridPane.columnIndex="1">
 									<center>
-										<Label text="10" textFill="#ff3a3a" BorderPane.alignment="CENTER">
+										<Label fx:id="statsInfectedLabel" text="N/A" textFill="#ff3a3a" BorderPane.alignment="CENTER">
 											<font>
 												<Font size="36.0" />
 											</font>
@@ -120,7 +120,7 @@
 								</BorderPane>
 								<BorderPane fx:id="statBox3" prefHeight="200.0" prefWidth="200.0" styleClass="stats-box" GridPane.columnIndex="2">
 									<center>
-										<Label text="20" textFill="#4cff49" BorderPane.alignment="CENTER">
+										<Label fx:id="statsVaccinatedLabel" text="N/A" textFill="#4cff49" BorderPane.alignment="CENTER">
 											<font>
 												<Font size="36.0" />
 											</font>
@@ -151,7 +151,7 @@
 								</BorderPane>
 								<BorderPane fx:id="statBox4" prefHeight="200.0" prefWidth="200.0" styleClass="stats-box" GridPane.columnIndex="3">
 									<center>
-										<Label text="15" textFill="#ff8104" BorderPane.alignment="CENTER">
+										<Label fx:id="statsRecoveredLabel" text="N/A" textFill="#ff8104" BorderPane.alignment="CENTER">
 											<font>
 												<Font size="36.0" />
 											</font>
@@ -215,7 +215,7 @@
 				<AnchorPane prefHeight="281.0" prefWidth="894.0" BorderPane.alignment="CENTER" />
 			</center>
 			<top>
-				<Label styleClass="white-text" text="Day 0" BorderPane.alignment="CENTER_LEFT">
+				<Label fx:id="dayLabel" styleClass="white-text" text="Day 0" BorderPane.alignment="CENTER_LEFT">
 					<padding>
 						<Insets left="20.0" top="10.0" />
 					</padding>
@@ -357,17 +357,17 @@
 						<RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
 					</rowConstraints>
 					<children>
-						<Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" text="Start" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+						<Button fx:id="startButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#handleStartSimulation" text="Start Infection" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
 							<padding>
 								<Insets bottom="10.0" left="60.0" right="60.0" top="10.0" />
 							</padding>
 						</Button>
-						<Button mnemonicParsing="false" text="Pause" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+						<Button mnemonicParsing="false" onAction="#handleNextDay" text="Next Day" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
 							<padding>
 								<Insets bottom="10.0" left="60.0" right="60.0" top="10.0" />
 							</padding>
 						</Button>
-						<Button mnemonicParsing="false" text="Next Day" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
+						<Button mnemonicParsing="false" onAction="#handleResetDay" text="Reset" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.valignment="CENTER">
 							<GridPane.margin>
 								<Insets />
 							</GridPane.margin>

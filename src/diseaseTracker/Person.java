@@ -12,7 +12,6 @@ public class Person {
 	private InfectionStatus status = InfectionStatus.SUSCEPTIBLE;
 	private int daysInfected = 0;
 	private boolean vaccinated = false;
-	private boolean isolated = false;
 
 	/**
 	 * Constructs a singular person.
@@ -57,18 +56,8 @@ public class Person {
 	 * Changes persons infection status to VACCINATED.
 	 */
 	public void vaccinate() {
-		// TODO - Potentially add threshold for infected before vaccination works.
 		status = InfectionStatus.VACCINATED;
 		vaccinated = true;
-	}
-
-	/**
-	 * Returns whether an individual has been isolated or not.
-	 * 
-	 * @return Returns true if person has been isolated.
-	 */
-	public boolean isolate() {
-		return isolated = true;
 	}
 
 	/**
@@ -107,6 +96,14 @@ public class Person {
 	public int getDaysInfected() {
 		return daysInfected;
 	}
+	
+	/**
+	 * Increments days infected by 1.
+	 * @return
+	 */
+	public int incrementDaysInfected() {
+		return daysInfected++;
+	}
 
 	/**
 	 * Returns true if person is VACCINATED.
@@ -117,19 +114,11 @@ public class Person {
 		return vaccinated;
 	}
 
-	/**
-	 * Returns true if person has been isolated.
-	 * 
-	 * @return isolate
-	 */
-	public boolean isIsolated() {
-		return isolated;
-	}
 
 	@Override
 	public String toString() {
-		return "Person [id=" + id + ", status=" + status + ", daysInfected=" + daysInfected + ", vaccinated="
-				+ vaccinated + ", isolated=" + isolated + "]";
+		return "Person [id = " + id + ", status = " + status + ", daysInfected = " + daysInfected + ", vaccinated = "
+				+ vaccinated + "]";
 	}
 
 	/**
@@ -179,15 +168,6 @@ public class Person {
 
 		System.out.println("Expected: p1 - VACCINATED | p3 - VACCINATED");
 		System.out.println("Actual:   p1 - " + p1.getStatus() + " | p3 - " + p3.getStatus());
-		System.out.println();
-		
-		// === Test isolate() ===
-		System.out.println("=== Test Isolate ===");
-		p1.isolate();
-		p2.isolate(); 
-
-		System.out.println("Expected: p1 - true | p2 - true | p3 - false");
-		System.out.println("Actual:   p1 - " + p1.isIsolated() + " | p2 - " + p2.isIsolated() + " | p3 - " + p3.isIsolated());
 		System.out.println();
 		
 		

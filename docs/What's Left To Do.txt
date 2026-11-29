@@ -1,0 +1,15 @@
+What's left to do:
+
+* Population - generatePopulation() needs a connections logic so infection only moves through contact.
+
+* DiseaseSimulator - adjust simulatDay logic to work with connections and not a random chance.
+
+* DiseaseSimulator - vaccinatePopulation() needs to be created using vaccinationRate.
+
+* DiseaseSimulator - analyzeNetwork() to implement BFS into our project (This is a necessary part of project. May need to find a way to incorporate info into GUI)
+
+* GraphDrawer - create class and test functionality.
+
+* DiseaseTrackerController - add drawGraph(), updateDrawing(), and clearDrawing();
+
+* GUI - Find a way to incorporate analyzeNetwork(); Maybe small text output at the bottom of drawing area upon handleStartSimulation()

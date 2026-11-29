@@ -31,7 +31,13 @@ public class Population {
 		// initialize contactGraph with vertices correspondent to each personID
 		contactGraph = new Graph(popSize);
 		
-		
+		//TODO - add a connections logic maybe helper method.
+		/**
+		 * Something like while edgesAdded < targetedge (ie. 5 connections)
+		 * control dups and make sure p1 cant be p2
+		 * contactGraph.addContact
+		 * edgesAdded++
+		 */
 		return people;
 	}
 	

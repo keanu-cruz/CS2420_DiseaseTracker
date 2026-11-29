@@ -11,8 +11,27 @@ public class DiseaseSimulator {
 	private Population population;
 	//transmission rate is a number for a N in 100 chance of infection
 	private double transmissionRate;
+	private double vaccinationRate;
 	private int recoverPeriod;
 	
+	/**
+	 * Constructs a DiseaseSimulator using fields population, transmissionRate, vaccinationRate,
+	 * and recoverPeriod.
+	 * @param population
+	 * @param transmissionRate
+	 * @param vaccinationRate
+	 * @param recoverPeriod
+	 */
+	public DiseaseSimulator(int populationSize, double transmissionRate, double vaccinationRate, int recoverPeriod) {
+		super();
+		this.population = new Population();
+		this.transmissionRate = transmissionRate;
+		this.vaccinationRate = vaccinationRate;
+		this.recoverPeriod = recoverPeriod;
+		
+		population.generatePopulation(populationSize);
+	}
+
 	/**
 	 * infects a person
 	 * 
@@ -29,11 +48,16 @@ public class DiseaseSimulator {
 	 * depending on how long they've been sick.
 	 * 
 	 */
-	public void simulateDay() {
+	public void simulateDay() { //TODO - Change logic to match graph.adj() for a contact.
 		for (int i = 0; i < population.getPopSize(); i++) {
 			Person p = population.getPerson(i);
-			if (p.getStatus() == InfectionStatus.INFECTED && p.getDaysInfected() == recoverPeriod) {
-				p.setStatus(InfectionStatus.RECOVERED);
+			if (p.getStatus() == InfectionStatus.INFECTED) {
+				
+				p.incrementDaysInfected(); // added by Keanu
+				
+				if(p.getDaysInfected() >= recoverPeriod) {
+					p.setStatus(InfectionStatus.RECOVERED); // separated logic to increment days infected then recover check.
+				}
 			}
 			if (p.getStatus() == InfectionStatus.SUSCEPTIBLE) {
 				double d = StdRandom.uniformDouble(0, 100);
@@ -44,5 +68,25 @@ public class DiseaseSimulator {
 		}
 	}
 	
+	public void vaccinatePopulation() {
+		//TODO - create a vaccinated total for population using vaccinationRate.
+	}
+	
+	/**
+	 * Analyzes how far an outbreak could potentially reach
+	 * through a populations connection network.
+	 */
+	public void analyzeNetwork () {
+		//TODO - create BFS path that show how many reachable and how far furthest reach is.
+	}
 
+	/**
+	 * Returns a population.
+	 * @return
+	 */
+	public Population getPopulation() {
+		return population;
+	}
+	
+	
 }
