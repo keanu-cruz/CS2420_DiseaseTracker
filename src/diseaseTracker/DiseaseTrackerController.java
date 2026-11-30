@@ -4,6 +4,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
+import javafx.scene.layout.Pane;
 
 /**
  * Controls functionality between classes and DiseaseTrackerGUI
@@ -26,6 +27,10 @@ public class DiseaseTrackerController {
 	private Label statsRecoveredLabel;
 	@FXML
 	private Label dayLabel;
+	@FXML
+	private Pane graphPane;
+	@FXML
+	private GraphDrawer graphDrawer;
 	@FXML
 	private Slider populationSlider;
 	@FXML
@@ -94,6 +99,7 @@ public class DiseaseTrackerController {
 		
 		sim = new DiseaseSimulator(populationSize, transmissionRate, vaccinationRate, recoveryPeriod);
 		statsSim = new StatisticsSimulator();
+		graphDrawer = new GraphDrawer(graphPane);
 		
 		// === Create initial Infection ===
 		sim.injectInfection(0);
@@ -107,7 +113,8 @@ public class DiseaseTrackerController {
 		// === Lock Interactables ===
 		interactablesLocked(true);
 		
-		//TODO - drawGraph()
+		// === Draw Graph ===
+		graphDrawer.drawGraph(sim.getPopulation());
 		
 	}
 	
@@ -119,7 +126,7 @@ public class DiseaseTrackerController {
 		sim.simulateDay();
 		statsSim.updateStats(sim.getPopulation());
 		refreshStats();
-		//TODO updateDrawing()
+		graphDrawer.drawGraph(sim.getPopulation());
 	}
 	
 	@FXML
@@ -132,7 +139,9 @@ public class DiseaseTrackerController {
 		currentDay = 0;
 		dayLabel.setText(String.valueOf("Day " + currentDay));
 		clearStats();
-		//TODO - Clear Drawing
+		
+		// === Clear Graph Drawing ===
+		graphPane.getChildren().clear();
 		
 		
 	}

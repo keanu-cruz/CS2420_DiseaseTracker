@@ -212,7 +212,7 @@
 		</BorderPane>
 		<BorderPane fx:id="graphSection" prefHeight="418.0" prefWidth="894.0">
 			<center>
-				<AnchorPane prefHeight="281.0" prefWidth="894.0" BorderPane.alignment="CENTER" />
+				<AnchorPane fx:id="graphPane" prefHeight="281.0" prefWidth="894.0" BorderPane.alignment="CENTER" />
 			</center>
 			<top>
 				<Label fx:id="dayLabel" styleClass="white-text" text="Day 0" BorderPane.alignment="CENTER_LEFT">
