@@ -1,5 +1,6 @@
 package diseaseTracker;
 
+import edu.princeton.cs.algs4.BreadthFirstPaths;
 import edu.princeton.cs.algs4.StdRandom;
 
 /**
@@ -56,28 +57,71 @@ public class DiseaseSimulator {
 				p.incrementDaysInfected(); // added by Keanu
 				
 				if(p.getDaysInfected() >= recoverPeriod) {
-					p.setStatus(InfectionStatus.RECOVERED); // separated logic to increment days infected then recover check.
+					p.recover();// separated logic to increment days infected then recover check.  //changed to use the recover() method
 				}
-			}
-			if (p.getStatus() == InfectionStatus.SUSCEPTIBLE) {
-				double d = StdRandom.uniformDouble(0, 100);
-				if (d <= transmissionRate) {
-					p.setStatus(InfectionStatus.INFECTED);
+				
+				int randCitizen = (int) StdRandom.uniformDouble(0, population.getPopSize());
+				int j = 3;
+				Person contact = population.getPerson(randCitizen);
+				
+				while (j >= 0) {
+					if ((contact.getStatus() == InfectionStatus.INFECTED) 
+							|| (contact.getStatus() == InfectionStatus.VACCINATED)
+							|| (contact.getStatus() == InfectionStatus.RECOVERED)) {
+						population.addContact(p, contact);
+						j++;
+					}
+					//has a chance to infect a susceptible person based on transmissonRate
+					if (contact.getStatus() == InfectionStatus.SUSCEPTIBLE) {
+						population.addContact(p, contact);
+						double d = StdRandom.uniformDouble(0, 100);
+						
+						if (d <= transmissionRate) {
+							contact.infect();
+						}
+						
+						j++;
+					}	
 				}
 			}
 		}
 	}
 	
+	/**
+	 * vaccinates the population based on the given vaccination rate
+	 * 
+	 */
 	public void vaccinatePopulation() {
-		//TODO - create a vaccinated total for population using vaccinationRate.
+		double vaxChance = this.vaccinationRate / 100;
+		int vaxNumber = (int) (vaxChance * this.population.getPopSize());
+		
+		//randomly chooses a person in the population to attempt to vaccinate, but only vaccinates them if they are succeptible.
+		for (int i = 0; i < vaxNumber; i++) {
+			int randCitizen = (int) StdRandom.uniformDouble(0, this.population.getPopSize());
+			boolean vaxGiven = false;
+			
+			while (!vaxGiven) {
+				if ((population.getPerson(randCitizen).getStatus() == InfectionStatus.INFECTED) 
+						|| (population.getPerson(randCitizen).getStatus() == InfectionStatus.VACCINATED)
+						|| (population.getPerson(randCitizen).getStatus() == InfectionStatus.RECOVERED)) {
+					randCitizen = (int) StdRandom.uniformDouble(0, this.population.getPopSize());
+				}
+				if (population.getPerson(randCitizen).getStatus() == InfectionStatus.SUSCEPTIBLE) {
+					vaxGiven = true;
+				}
+			}
+		}
 	}
 	
 	/**
 	 * Analyzes how far an outbreak could potentially reach
 	 * through a populations connection network.
+	 * 
+	 * @param id of a Person
 	 */
-	public void analyzeNetwork () {
-		//TODO - create BFS path that show how many reachable and how far furthest reach is.
+	public BreadthFirstPaths analyzeNetwork (int id) {
+		BreadthFirstPaths bfs = new BreadthFirstPaths(this.population.getGraph(), id);
+		return bfs;
 	}
 
 	/**
