@@ -50,38 +50,43 @@ public class DiseaseSimulator {
 	 * 
 	 */
 	public void simulateDay() { //TODO - Change logic to match graph.adj() for a contact.
+		
+		boolean[] infectedToday = new boolean[population.getPopSize()];
+		
+		for (int i = 0; i < population.getPopSize(); i ++) {
+			infectedToday[i] = population.getPerson(i).getStatus() == 
+					InfectionStatus.INFECTED;
+		}
+		
 		for (int i = 0; i < population.getPopSize(); i++) {
+			
 			Person p = population.getPerson(i);
-			if (p.getStatus() == InfectionStatus.INFECTED) {
+			
+			boolean dayZero = true;
+			
+			if (infectedToday[i]) {
 				
-				p.incrementDaysInfected(); // added by Keanu
+				if (!dayZero) {
+					p.incrementDaysInfected(); // added by Keanu
+				}
+				
+				dayZero = false;
 				
 				if(p.getDaysInfected() >= recoverPeriod) {
 					p.recover();// separated logic to increment days infected then recover check.  //changed to use the recover() method
+					continue;
 				}
 				
-				int randCitizen = (int) StdRandom.uniformDouble(0, population.getPopSize());
-				int j = 3;
-				Person contact = population.getPerson(randCitizen);
-				
-				while (j >= 0) {
-					if ((contact.getStatus() == InfectionStatus.INFECTED) 
-							|| (contact.getStatus() == InfectionStatus.VACCINATED)
-							|| (contact.getStatus() == InfectionStatus.RECOVERED)) {
-						population.addContact(p, contact);
-						j++;
-					}
-					//has a chance to infect a susceptible person based on transmissonRate
+				for (int contactID : population.getGraph().adj(i)) {
+					Person contact = population.getPerson(contactID);
+					
 					if (contact.getStatus() == InfectionStatus.SUSCEPTIBLE) {
-						population.addContact(p, contact);
-						double d = StdRandom.uniformDouble(0, 100);
+						double chance = StdRandom.uniformDouble(0, 100);
 						
-						if (d <= transmissionRate) {
+						if (chance < transmissionRate) {
 							contact.infect();
 						}
-						
-						j++;
-					}	
+					}
 				}
 			}
 		}
@@ -98,18 +103,13 @@ public class DiseaseSimulator {
 		//randomly chooses a person in the population to attempt to vaccinate, but only vaccinates them if they are succeptible.
 		for (int i = 0; i < vaxNumber; i++) {
 			int randCitizen = (int) StdRandom.uniformDouble(0, this.population.getPopSize());
-			boolean vaxGiven = false;
 			
-			while (!vaxGiven) {
-				if ((population.getPerson(randCitizen).getStatus() == InfectionStatus.INFECTED) 
-						|| (population.getPerson(randCitizen).getStatus() == InfectionStatus.VACCINATED)
-						|| (population.getPerson(randCitizen).getStatus() == InfectionStatus.RECOVERED)) {
-					randCitizen = (int) StdRandom.uniformDouble(0, this.population.getPopSize());
-				}
-				if (population.getPerson(randCitizen).getStatus() == InfectionStatus.SUSCEPTIBLE) {
-					vaxGiven = true;
-				}
+			while (population.getPerson(randCitizen).getStatus() == InfectionStatus.VACCINATED ||
+					population.getPerson(randCitizen).getStatus() == InfectionStatus.INFECTED) {
+				randCitizen = (int) StdRandom.uniformDouble(0, this.population.getPopSize());
 			}
+			
+			population.getPerson(randCitizen).vaccinate();		
 		}
 	}
 	

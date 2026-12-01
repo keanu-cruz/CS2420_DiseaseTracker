@@ -56,6 +56,9 @@ public class Person {
 	 * Changes persons infection status to VACCINATED.
 	 */
 	public void vaccinate() {
+		if (status == InfectionStatus.INFECTED) {
+			return;
+		}
 		status = InfectionStatus.VACCINATED;
 		vaccinated = true;
 	}

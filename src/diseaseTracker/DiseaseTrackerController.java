@@ -16,6 +16,7 @@ public class DiseaseTrackerController {
 	private StatisticsSimulator statsSim;
 	private DiseaseSimulator sim;
 	private int currentDay = 0;
+	private final int patientZero = 0;
 
 	@FXML
 	private Label statsSusceptibleLabel;
@@ -102,7 +103,10 @@ public class DiseaseTrackerController {
 		graphDrawer = new GraphDrawer(graphPane);
 		
 		// === Create initial Infection ===
-		sim.injectInfection(0);
+		sim.injectInfection(patientZero);
+		
+		// === Vaccinate Population based on slider ===
+		sim.vaccinatePopulation();
 		
 		// === Calculate Day 0 stats ===
 		statsSim.updateStats(sim.getPopulation());
