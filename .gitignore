@@ -12,6 +12,7 @@
 
 # Package Files #
 *.jar
+!lib/algs4.jar
 *.war
 *.nar
 *.ear
