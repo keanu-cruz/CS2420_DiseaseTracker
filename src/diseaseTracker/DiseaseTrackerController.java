@@ -94,9 +94,10 @@ public class DiseaseTrackerController {
 		    );
 	    
 	    analyzeNetworkButton.setOnMouseClicked(event -> {
-			System.out.println("Success!");
-			analyzeText.setText(String.valueOf(sim.analyzeNetwork(patientZero)));
-		});
+			if (sim != null) {
+				analyzeText.setText(String.valueOf(sim.analyzeNetwork(patientZero)));
+			}
+	    });
 	}
 	
 	@FXML
@@ -158,6 +159,9 @@ public class DiseaseTrackerController {
 		
 		// === Clear Graph Drawing ===
 		graphPane.getChildren().clear();
+		
+		// === Clear Text Area ===
+		analyzeText.clear();
 		
 		
 	}
