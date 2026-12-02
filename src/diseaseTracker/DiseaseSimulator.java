@@ -60,38 +60,36 @@ public class DiseaseSimulator {
 		for (int i = 0; i < population.getPopSize(); i++) {
 			Person p = population.getPerson(i);
 			
-			for (boolean infected : infectedToday) { //didn't add dayZero, because I feel the logic in this loop covers it
-				if (infected) {
-					p.incrementDaysInfected();
+			if (infectedToday[i]) {
+				p.incrementDaysInfected();
+				
+				if (p.getDaysInfected() >= recoverPeriod) {
+					p.recover();
+				}
 					
-					if (p.getDaysInfected() >= recoverPeriod) {
-						p.recover();
+				int randPerson = StdRandom.uniformInt(0, population.getPopSize());
+				int j = 3;
+				Person contact = population.getPerson(randPerson);
+					
+				while (j >= 0) {
+					if ((contact.getStatus() == InfectionStatus.INFECTED) 
+							|| (contact.getStatus() == InfectionStatus.VACCINATED)
+							|| (contact.getStatus() == InfectionStatus.RECOVERED)) {
+							
+						population.addContact(p, contact); //debating about the need to keep this: do we want every edge to only mean that a contact resulted in an infection?
+						j--;
 					}
-					
-					int randPerson = StdRandom.uniformInt(0, population.getPopSize());
-					int j = 3;
-					Person contact = population.getPerson(randPerson);
-					
-					while (j >= 0) {
-						if ((contact.getStatus() == InfectionStatus.INFECTED) 
-								|| (contact.getStatus() == InfectionStatus.VACCINATED)
-								|| (contact.getStatus() == InfectionStatus.RECOVERED)) {
+					//has a chance to infect a susceptible person based on transmissonRate
+					if (contact.getStatus() == InfectionStatus.SUSCEPTIBLE) {
+						population.addContact(p, contact);
 							
-							population.addContact(p, contact); //debating about the need to keep this: do we want every edge to only mean that a contact resulted in an infection?
-							j--;
+						double d = StdRandom.uniformDouble(0, 100);
+							
+						if (d <= transmissionRate) {
+							contact.infect();
 						}
-						//has a chance to infect a susceptible person based on transmissonRate
-						if (contact.getStatus() == InfectionStatus.SUSCEPTIBLE) {
-							population.addContact(p, contact);
 							
-							double d = StdRandom.uniformDouble(0, 100);
-							
-							if (d <= transmissionRate) {
-								contact.infect();
-							}
-							
-							j--;
-						}
+						j--;
 					}
 				}
 			}
