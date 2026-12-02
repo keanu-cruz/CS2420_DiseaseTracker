@@ -31,13 +31,7 @@ public class Population {
 		// initialize contactGraph with vertices correspondent to each personID
 		contactGraph = new Graph(popSize);
 		
-		//TODO - add a connections logic maybe helper method.
-		/**
-		 * Something like while edgesAdded < targetedge (ie. 5 connections)
-		 * control dups and make sure p1 cant be p2
-		 * contactGraph.addContact
-		 * edgesAdded++
-		 */
+		
 		return people;
 	}
 	
@@ -48,8 +42,8 @@ public class Population {
 	 * @param person2
 	 */
 	public void addContact(Person person1, Person person2) {
-		int pID1 = 0;
-		int pID2 = 0;
+		int pID1 = -1;
+		int pID2 = -1;
 		
 		for (int i : people.keys()) {
 			if (people.get(i) == person1) {
@@ -58,11 +52,21 @@ public class Population {
 			if (people.get(i) == person2) {
 				pID2 = i;
 			}
+			
 		}
 		
+		if (pID1 == -1 || pID2 == -1 || pID1 == pID2) {
+			return;
+		}
+		
+		for (int neighbor : contactGraph.adj(pID1)) {
+			if (neighbor == pID2) {
+				return;
+			}
+		}
+	
 		contactGraph.addEdge(pID1, pID2);
 		
-		//TODO - possibly add disease transmission, but will probably add that in disease simulator
 	}
 	
 	/**
