@@ -21,7 +21,7 @@ public class DiseaseTrackerGUI extends Application {
 
 	        Scene scene = new Scene(loader.load());
 
-	        stage.setTitle("My JavaFX Application");
+	        stage.setTitle("Outbreak Tracker");
 	        stage.setScene(scene);
 	        stage.show();
 	    }
