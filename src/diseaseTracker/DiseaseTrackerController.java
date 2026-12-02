@@ -4,6 +4,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
+import javafx.scene.control.TextArea;
 import javafx.scene.layout.Pane;
 
 /**
@@ -50,6 +51,10 @@ public class DiseaseTrackerController {
 	private Label recoveryLabel;
 	@FXML
 	private Button startButton;
+	@FXML
+	private Button analyzeNetworkButton;
+	@FXML
+	private TextArea analyzeText;
 
 	
 	@FXML
@@ -87,6 +92,11 @@ public class DiseaseTrackerController {
 		            );
 		        }
 		    );
+	    
+	    analyzeNetworkButton.setOnMouseClicked(event -> {
+			System.out.println("Success!");
+			analyzeText.setText(String.valueOf(sim.analyzeNetwork(patientZero)));
+		});
 	}
 	
 	@FXML
@@ -120,6 +130,7 @@ public class DiseaseTrackerController {
 		// === Draw Graph ===
 		graphDrawer.drawGraph(sim.getPopulation());
 		
+		
 	}
 	
 	@FXML
@@ -131,6 +142,7 @@ public class DiseaseTrackerController {
 		statsSim.updateStats(sim.getPopulation());
 		refreshStats();
 		graphDrawer.drawGraph(sim.getPopulation());
+		
 	}
 	
 	@FXML
@@ -149,6 +161,7 @@ public class DiseaseTrackerController {
 		
 		
 	}
+	
 
 	/**
 	 * Updates Stats Dashboard numbers.
