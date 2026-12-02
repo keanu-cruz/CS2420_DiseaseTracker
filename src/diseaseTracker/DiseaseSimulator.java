@@ -71,7 +71,11 @@ public class DiseaseSimulator {
 				int j = 3;
 				Person contact = population.getPerson(randPerson);
 					
-				while (j >= 0) {
+				while (j > 0) {
+					if (contact == p) {
+						continue;
+					}
+					
 					if ((contact.getStatus() == InfectionStatus.INFECTED) 
 							|| (contact.getStatus() == InfectionStatus.VACCINATED)
 							|| (contact.getStatus() == InfectionStatus.RECOVERED)) {
@@ -127,10 +131,30 @@ public class DiseaseSimulator {
 		BreadthFirstPaths bfs = new BreadthFirstPaths(this.population.getGraph(), id);
 		StringBuilder sb = new StringBuilder();
 		
+		sb.append("People connected to Patient Zero:\n\n");		
+		
 		for (int i = 0; i < population.getPopSize(); i++) {
-			if (bfs.hasPathTo(i)) {
-				sb.append(i + " ");
+			if (!bfs.hasPathTo(i)) {
+				continue;
 			}
+			
+			Person p = population.getPerson(i);
+			int days = p.getDaysInfected();
+			boolean recovered = p.getStatus() == InfectionStatus.RECOVERED;
+			
+			StringBuilder path = new StringBuilder();
+			for (int j : bfs.pathTo(i)) {
+				if (j == i) {
+					path.append(i + "\n");
+				}
+				else {
+					path.append(j + " -> ");
+				}
+			}
+			String distance = path.toString();
+			
+			sb.append("Person id: " + i + "		|	Days infected: " + days + 
+					"	|	Recovered: " + recovered + "	|	Path to Patient Zero: " + distance + "\n");
 		}
 		
 		String network = sb.toString();
