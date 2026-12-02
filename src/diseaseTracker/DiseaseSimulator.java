@@ -49,39 +49,50 @@ public class DiseaseSimulator {
 	 * depending on how long they've been sick.
 	 * 
 	 */
-	public void simulateDay() { //TODO - Change logic to match graph.adj() for a contact.
+	public void simulateDay() { 
+		//boolean array for whether a given person was infected at the beginning of the day
+		boolean [] infectedToday = new boolean[population.getPopSize()];
+		for (int i = 0; i < population.getPopSize(); i ++) {
+			infectedToday[i] = population.getPerson(i).getStatus() == 
+					InfectionStatus.INFECTED;
+		}
+		
 		for (int i = 0; i < population.getPopSize(); i++) {
 			Person p = population.getPerson(i);
-			if (p.getStatus() == InfectionStatus.INFECTED) {
-				
-				p.incrementDaysInfected(); // added by Keanu
-				
-				if(p.getDaysInfected() >= recoverPeriod) {
-					p.recover();// separated logic to increment days infected then recover check.  //changed to use the recover() method
-				}
-				
-				int randCitizen = (int) StdRandom.uniformDouble(0, population.getPopSize());
-				int j = 3;
-				Person contact = population.getPerson(randCitizen);
-				
-				while (j >= 0) {
-					if ((contact.getStatus() == InfectionStatus.INFECTED) 
-							|| (contact.getStatus() == InfectionStatus.VACCINATED)
-							|| (contact.getStatus() == InfectionStatus.RECOVERED)) {
-						population.addContact(p, contact);
-						j++;
+			
+			for (boolean infected : infectedToday) { //didn't add dayZero, because I feel the logic in this loop covers it
+				if (infected) {
+					p.incrementDaysInfected();
+					
+					if (p.getDaysInfected() >= recoverPeriod) {
+						p.recover();
 					}
-					//has a chance to infect a susceptible person based on transmissonRate
-					if (contact.getStatus() == InfectionStatus.SUSCEPTIBLE) {
-						population.addContact(p, contact);
-						double d = StdRandom.uniformDouble(0, 100);
-						
-						if (d <= transmissionRate) {
-							contact.infect();
+					
+					int randPerson = StdRandom.uniformInt(0, population.getPopSize());
+					int j = 3;
+					Person contact = population.getPerson(randPerson);
+					
+					while (j >= 0) {
+						if ((contact.getStatus() == InfectionStatus.INFECTED) 
+								|| (contact.getStatus() == InfectionStatus.VACCINATED)
+								|| (contact.getStatus() == InfectionStatus.RECOVERED)) {
+							
+							population.addContact(p, contact); //debating about the need to keep this: do we want every edge to only mean that a contact resulted in an infection?
+							j--;
 						}
-						
-						j++;
-					}	
+						//has a chance to infect a susceptible person based on transmissonRate
+						if (contact.getStatus() == InfectionStatus.SUSCEPTIBLE) {
+							population.addContact(p, contact);
+							
+							double d = StdRandom.uniformDouble(0, 100);
+							
+							if (d <= transmissionRate) {
+								contact.infect();
+							}
+							
+							j--;
+						}
+					}
 				}
 			}
 		}
@@ -98,18 +109,13 @@ public class DiseaseSimulator {
 		//randomly chooses a person in the population to attempt to vaccinate, but only vaccinates them if they are succeptible.
 		for (int i = 0; i < vaxNumber; i++) {
 			int randCitizen = (int) StdRandom.uniformDouble(0, this.population.getPopSize());
-			boolean vaxGiven = false;
 			
-			while (!vaxGiven) {
-				if ((population.getPerson(randCitizen).getStatus() == InfectionStatus.INFECTED) 
-						|| (population.getPerson(randCitizen).getStatus() == InfectionStatus.VACCINATED)
-						|| (population.getPerson(randCitizen).getStatus() == InfectionStatus.RECOVERED)) {
-					randCitizen = (int) StdRandom.uniformDouble(0, this.population.getPopSize());
-				}
-				if (population.getPerson(randCitizen).getStatus() == InfectionStatus.SUSCEPTIBLE) {
-					vaxGiven = true;
-				}
+			while (population.getPerson(randCitizen).getStatus() == InfectionStatus.VACCINATED ||
+					population.getPerson(randCitizen).getStatus() == InfectionStatus.INFECTED) {
+				randCitizen = (int) StdRandom.uniformDouble(0, this.population.getPopSize());
 			}
+			
+			population.getPerson(randCitizen).vaccinate();		
 		}
 	}
 	
@@ -119,9 +125,19 @@ public class DiseaseSimulator {
 	 * 
 	 * @param id of a Person
 	 */
-	public BreadthFirstPaths analyzeNetwork (int id) {
+	public String analyzeNetwork (int id) {
 		BreadthFirstPaths bfs = new BreadthFirstPaths(this.population.getGraph(), id);
-		return bfs;
+		StringBuilder sb = new StringBuilder();
+		
+		for (int i = 0; i < population.getPopSize(); i++) {
+			if (bfs.hasPathTo(i)) {
+				sb.append(i + " ");
+			}
+		}
+		
+		String network = sb.toString();
+		
+		return network;
 	}
 
 	/**
