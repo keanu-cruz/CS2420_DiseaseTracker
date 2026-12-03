@@ -138,7 +138,7 @@ public class DiseaseSimulator {
 			
 			Person p = population.getPerson(i);
 			int days = p.getDaysInfected();
-			boolean recovered = p.getStatus() == InfectionStatus.RECOVERED;
+			InfectionStatus status = p.getStatus();
 			
 			StringBuilder path = new StringBuilder();
 			for (int j : bfs.pathTo(i)) {
@@ -152,7 +152,7 @@ public class DiseaseSimulator {
 			String distance = path.toString();
 			
 			sb.append("Person id: " + i + "		|	Days infected: " + days + 
-					"	|	Recovered: " + recovered + "	|	Path to Patient Zero: " + distance + "\n");
+					"	|	Infection Status: " + status + "	|	Path to Patient Zero: " + distance + "\n");
 		}
 		
 		String network = sb.toString();
@@ -168,5 +168,73 @@ public class DiseaseSimulator {
 		return population;
 	}
 	
-	
+	/**
+	 * test case for disease simulator
+	 * 
+	 */
+	public static void main(String[] args) {
+		DiseaseSimulator ds1 = new DiseaseSimulator(50, 40, 40, 15);
+		DiseaseSimulator ds2 = new DiseaseSimulator(30, 50, 30, 20);
+		
+		//testing injectInfection
+		System.out.println("===Testing injectInfection & vaccinatePopulation===");
+		
+		ds1.injectInfection(0);
+		ds2.injectInfection(0);
+		
+		//testing vaccinatePopulation
+		ds1.vaccinatePopulation();
+		ds2.vaccinatePopulation();
+		
+		System.out.println("ds1:");
+		for (int i = 0; i < ds1.population.getPopSize(); i++) {
+			Person p = ds1.population.getPerson(i);
+			System.out.println(p.toString());
+		}
+		System.out.println();
+		System.out.println("ds2: ");
+		for (int i = 0; i < ds2.population.getPopSize(); i++) {
+			Person p = ds2.population.getPerson(i);
+			System.out.println(p.toString());
+		}
+		System.out.println();
+		System.out.println();
+		
+		//testing simulateDay
+		ds1.simulateDay();
+		ds1.simulateDay();
+		ds1.simulateDay();
+		ds1.simulateDay();
+		ds1.simulateDay();
+		ds2.simulateDay();
+		ds2.simulateDay();
+		ds2.simulateDay();
+		ds2.simulateDay();
+		ds2.simulateDay();
+		
+		System.out.println("===Testing simulateDay===");
+		System.out.println();
+		System.out.println("ds1:");
+		for (int i = 0; i < ds1.population.getPopSize(); i++) {
+			Person p = ds1.population.getPerson(i);
+			System.out.println(p.toString());
+		}
+		System.out.println();
+		System.out.println("ds2: ");
+		for (int i = 0; i < ds2.population.getPopSize(); i++) {
+			Person p = ds2.population.getPerson(i);
+			System.out.println(p.toString());
+		}
+		System.out.println();
+		System.out.println();
+		
+		System.out.println("===Testing analyzeNetwork===");
+		System.out.println();
+		System.out.println(ds1.analyzeNetwork(0));
+		System.out.println();
+		System.out.println(ds2.analyzeNetwork(0));
+		
+		
+		
+	}
 }
