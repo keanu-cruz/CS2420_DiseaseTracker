@@ -60,7 +60,7 @@ public class GraphDrawer {
 				
 				if (i < contact) {
 					Line line = new Line(x[i], y[i], x[contact], y[contact]);
-					line.setStroke(Color.web("#8D8E8F" , 0.1));
+					line.setStroke(Color.web("#8D8E8F" , 0.3));
 					
 					graphPane.getChildren().add(line);
 				}
