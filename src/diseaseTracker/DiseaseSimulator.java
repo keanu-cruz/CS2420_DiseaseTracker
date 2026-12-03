@@ -68,10 +68,11 @@ public class DiseaseSimulator {
 					p.recover();
 				}
 					
-				int randPerson = StdRandom.uniformInt(0, population.getPopSize());
-				Person contact = population.getPerson(randPerson);
-					
 				for (int j = 3; j > 0; j--) {
+					
+					int randPerson = StdRandom.uniformInt(0, population.getPopSize());
+					Person contact = population.getPerson(randPerson);
+					
 					if (contact == p) {
 						continue;
 					}
