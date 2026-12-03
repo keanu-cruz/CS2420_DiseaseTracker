@@ -4,14 +4,17 @@ import edu.princeton.cs.algs4.BreadthFirstPaths;
 import edu.princeton.cs.algs4.StdRandom;
 
 /**
- * Handles the spreading of the disease, simulates transmission
+ * Simulates the average contact spread of an infectious disease.
+ * <p> DiseaseSimulator creates a population of a given size 
+ * applies an infection transmission rate, a vaccination percentage of population
+ * and a recovery period. These variables are used to simulate a day to day
+ * progression of how a disease spreads through a population.</p>
  * 
  * @author Caliana Caldwell + Keanu Cruz
  */
 public class DiseaseSimulator {
 	private Population population;
-	//transmission rate is a number for a N in 100 chance of infection
-	private double transmissionRate;
+	private double transmissionRate; //transmission rate is a number for a N in 100 chance of infection
 	private double vaccinationRate;
 	private int recoverPeriod;
 	
@@ -34,7 +37,7 @@ public class DiseaseSimulator {
 	}
 
 	/**
-	 * infects a person
+	 * Infects Patient Zero
 	 * 
 	 * @param ID of the person to be infected
 	 */
@@ -47,11 +50,9 @@ public class DiseaseSimulator {
 	 * Causes one day to pass, simulates transmissions that could happen in a day,
 	 * as well as how many people may recover from the illness in a given day
 	 * depending on how long they've been sick.
-	 * 
 	 */
 	public void simulateDay() { 
-		//boolean array for whether a given person was infected at the beginning of the day
-		boolean [] infectedToday = new boolean[population.getPopSize()];
+		boolean [] infectedToday = new boolean[population.getPopSize()]; // Boolean array for a person infected at the beginning of the day.
 		for (int i = 0; i < population.getPopSize(); i ++) {
 			infectedToday[i] = population.getPerson(i).getStatus() == 
 					InfectionStatus.INFECTED;
@@ -68,10 +69,9 @@ public class DiseaseSimulator {
 				}
 					
 				int randPerson = StdRandom.uniformInt(0, population.getPopSize());
-				int j = 3;
 				Person contact = population.getPerson(randPerson);
 					
-				while (j > 0) {
+				for (int j = 3; j > 0; j--) {
 					if (contact == p) {
 						continue;
 					}
@@ -81,7 +81,6 @@ public class DiseaseSimulator {
 							|| (contact.getStatus() == InfectionStatus.RECOVERED)) {
 							
 						population.addContact(p, contact); //debating about the need to keep this: do we want every edge to only mean that a contact resulted in an infection?
-						j--;
 					}
 					//has a chance to infect a susceptible person based on transmissonRate
 					if (contact.getStatus() == InfectionStatus.SUSCEPTIBLE) {
@@ -92,8 +91,6 @@ public class DiseaseSimulator {
 						if (d <= transmissionRate) {
 							contact.infect();
 						}
-							
-						j--;
 					}
 				}
 			}
@@ -101,7 +98,7 @@ public class DiseaseSimulator {
 	}
 	
 	/**
-	 * vaccinates the population based on the given vaccination rate
+	 * Vaccinates the population based on the given vaccination rate
 	 * 
 	 */
 	public void vaccinatePopulation() {
