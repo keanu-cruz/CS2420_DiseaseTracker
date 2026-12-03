@@ -8,16 +8,34 @@ import javafx.scene.paint.Color;
 
 import edu.princeton.cs.algs4.StdRandom;
 
+/**
+ * Draws people and their contacts in reference to a contactGraph.
+ * <p> Draws lines that connect two people who have made contact (edge in a graph) then 
+ * assigns one of four colored circles to a person dependent on their InfectionStatus 
+ * (vertex in a graph).</p>
+ * 
+ *
+ * @author Keanu Cruz + Caliana Caldwell
+ *
+ */
 public class GraphDrawer {
 
 	private Pane graphPane;
 	private double[] x;
 	private double[] y;
 
+	/**
+	 * Constructs GraphDrawer to graphPane in GUI.
+	 * @param graphPane
+	 */
 	public GraphDrawer(Pane graphPane) {
 		this.graphPane = graphPane;
 	}
 	
+	/**
+	 * Draws edges and vertexes of a contactGraph.
+	 * @param population
+	 */
 	public void drawGraph(Population population) {
 		
 		Graph graph = population.getGraph();
@@ -42,7 +60,7 @@ public class GraphDrawer {
 				
 				if (i < contact) {
 					Line line = new Line(x[i], y[i], x[contact], y[contact]);
-					line.setStroke(Color.web("#8D8E8F" , 0.5));
+					line.setStroke(Color.web("#8D8E8F" , 0.1));
 					
 					graphPane.getChildren().add(line);
 				}

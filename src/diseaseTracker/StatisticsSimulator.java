@@ -22,22 +22,23 @@ public class StatisticsSimulator {
 		vaccinatedCount = 0;
 		recoveredCount = 0;
 		
-		//edited by Caliana
-				for (int i = 0; i < population.getPopSize(); i++) {
-					Person p = population.getPerson(i);
-					if (p.getStatus() == InfectionStatus.INFECTED) {
-						infectedCount++;
-					}
-					else if (p.getStatus() == InfectionStatus.VACCINATED) {
-						vaccinatedCount++;
-					}
-					else if (p.getStatus() == InfectionStatus.RECOVERED) {
-						recoveredCount++;
-					}
-					else if (p.getStatus() == InfectionStatus.SUSCEPTIBLE){
-						susceptibleCount++;
-					}
-				}
+		for (int i = 0; i < population.getPopSize(); i++) {
+			
+			Person p = population.getPerson(i);
+			
+			if (p.getStatus() == InfectionStatus.INFECTED) {
+				infectedCount++;
+			} 
+			else if (p.getStatus() == InfectionStatus.VACCINATED) {
+				vaccinatedCount++;
+			} 
+			else if (p.getStatus() == InfectionStatus.RECOVERED) {
+				recoveredCount++;
+			} 
+			else if (p.getStatus() == InfectionStatus.SUSCEPTIBLE) {
+				susceptibleCount++;
+			}
+		}
 	}
 
 	/**

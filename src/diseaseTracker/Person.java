@@ -71,16 +71,6 @@ public class Person {
 	public InfectionStatus getStatus() {
 		return status;
 	}
-	
-	/**
-	 * sets the infection status of a Person
-	 * 
-	 * @param new InfectionStatus
-	 */
-	public void setStatus(InfectionStatus s) {
-		//added by Caliana
-		this.status = s;
-	}
 
 	/**
 	 * Returns unique number that represents a person.
@@ -109,15 +99,9 @@ public class Person {
 	}
 
 	/**
-	 * Returns true if person is VACCINATED.
-	 * 
-	 * @return vaccinated
+	 * Returns a String in the following format:
+	 * Person [id = 01, status = SUSCEPTIBLE, daysInfected = 0, vaccinated = true]
 	 */
-	public boolean isVaccinated() {
-		return vaccinated;
-	}
-
-
 	@Override
 	public String toString() {
 		return "Person [id = " + id + ", status = " + status + ", daysInfected = " + daysInfected + ", vaccinated = "
@@ -131,46 +115,39 @@ public class Person {
 	 */
 	public static void main(String[] args) {
 		Person p1 = new Person(1, false);
-		Person p2 = new Person(2, false);
-		Person p3 = new Person(3, true);
+		Person p2 = new Person(3, true);
 		
 		// === Test toString()
 		System.out.println("=== Test toString ===");
 		System.out.println(p1.toString());
-		System.out.println(p3.toString());
-		System.out.println();
-		
-		// === Test isVaccinated()
-		System.out.println("=== Test isVaccinated ===");
-		System.out.println("Expected: p1 - false | p3 - true");
-		System.out.println("Actual:   p1 - " + p1.isVaccinated() + " | p3 - " + p3.isVaccinated());
+		System.out.println(p2.toString());
 		System.out.println();
 
 		// === Test infect() ===
 		System.out.println("=== Test Infect ===");
 		p1.infect();
-		p3.infect();
+		p2.infect();
 
 		System.out.println("Expected: p1 - INFECTED | p3 - VACCINATED");
-		System.out.println("Actual:   p1 - " + p1.getStatus() + " | p3 - " + p3.getStatus());
+		System.out.println("Actual:   p1 - " + p1.getStatus() + " | p3 - " + p2.getStatus());
 		System.out.println();
 
 		// === Test recover() ===
 		System.out.println("=== Test Recover ===");
 		p1.recover();
-		p3.recover(); // if vaccinated there should be no need to recover
+		p2.recover(); // if vaccinated there should be no need to recover
 
 		System.out.println("Expected: p1 - RECOVERED | p3 - VACCINATED");
-		System.out.println("Actual:   p1 - " + p1.getStatus() + " | p3 - " + p3.getStatus());
+		System.out.println("Actual:   p1 - " + p1.getStatus() + " | p3 - " + p2.getStatus());
 		System.out.println();
 		
 		// === Test vaccinate() ===
 		System.out.println("=== Test Vaccinate ===");
 		p1.vaccinate(); // basic testing to vaccinate. May add additional functionality with a threshold.
-		p3.vaccinate(); 
+		p2.vaccinate(); 
 
 		System.out.println("Expected: p1 - VACCINATED | p3 - VACCINATED");
-		System.out.println("Actual:   p1 - " + p1.getStatus() + " | p3 - " + p3.getStatus());
+		System.out.println("Actual:   p1 - " + p1.getStatus() + " | p3 - " + p2.getStatus());
 		System.out.println();
 		
 		

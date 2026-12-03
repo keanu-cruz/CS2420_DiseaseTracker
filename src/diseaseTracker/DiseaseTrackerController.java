@@ -56,7 +56,9 @@ public class DiseaseTrackerController {
 	@FXML
 	private TextArea analyzeText;
 
-	
+	/**
+	 * Initializes Sliders and Listener for GUI.
+	 */
 	@FXML
 	public void initialize() {
 		
@@ -93,6 +95,7 @@ public class DiseaseTrackerController {
 		        }
 		    );
 	    
+	    // === Event Listener for Analyze Network Button ===
 	    analyzeNetworkButton.setOnMouseClicked(event -> {
 			if (sim != null) {
 				analyzeText.setText(String.valueOf(sim.analyzeNetwork(patientZero)));
@@ -100,6 +103,10 @@ public class DiseaseTrackerController {
 	    });
 	}
 	
+	/**
+	 * Reads Values from sliders and runs simulation, stats
+	 *  and drawing once start is clicked.
+	 */
 	@FXML
 	private void handleStartSimulation() {
 		
@@ -134,18 +141,28 @@ public class DiseaseTrackerController {
 		
 	}
 	
+	/**
+	 * Updates Simulation for Next Day Button Logic.
+	 */
 	@FXML
 	private void handleNextDay() {
+		// === Advance Day & Day Label ===
 		currentDay++;
 		dayLabel.setText(String.valueOf("Day " + currentDay));
 
+		// === Run Sim ===
 		sim.simulateDay();
 		statsSim.updateStats(sim.getPopulation());
 		refreshStats();
+		
+		// === Update Graph ===
 		graphDrawer.drawGraph(sim.getPopulation());
 		
 	}
 	
+	/**
+	 * Clears all simulation logic, stats, and drawings.
+	 */
 	@FXML
 	private void handleResetDay() {
 		
