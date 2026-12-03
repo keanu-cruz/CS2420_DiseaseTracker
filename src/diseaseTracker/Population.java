@@ -1,7 +1,5 @@
 package diseaseTracker;
 
-import java.util.Arrays;
-
 import edu.princeton.cs.algs4.Graph;
 import edu.princeton.cs.algs4.ST;
 
@@ -66,21 +64,7 @@ public class Population {
 		return null;
 	}
 	
-	/**
-	 * Returns all IDs of people that a given Person has had contact with
-	 * 
-	 * @param personID
-	 */
-	public int[] getContacts(int id) {
-		int[] contacts = new int[contactGraph.degree(id)];
-		int j = 0;
-		
-		for (int i : contactGraph.adj(id)) {
-			contacts[j++] = i;
-		}
-		
-		return contacts;
-	}
+
 	
 	/**
 	 * Returns a Graph of the population
@@ -128,9 +112,7 @@ public class Population {
 		System.out.println();
 		System.out.println();
 		
-		//test addContact/getContacts
-		System.out.println("===Testing addContact & getContacts===");
-		System.out.println();
+		//test addContact
 		
 		pop1.addContact(p1.get(0), p1.get(1));
 		pop1.addContact(p1.get(0), p1.get(2));
@@ -142,9 +124,6 @@ public class Population {
 		pop1.addContact(p1.get(0), p1.get(8));
 		pop1.addContact(p1.get(0), p1.get(9));
 		
-		int[] contacts1 = pop1.getContacts(0);
-		System.out.println(Arrays.toString(contacts1));
-		
 		pop2.addContact(p2.get(0), p2.get(1));
 		pop2.addContact(p2.get(0), p2.get(2));
 		pop2.addContact(p2.get(0), p2.get(3));
@@ -154,8 +133,6 @@ public class Population {
 		pop2.addContact(p2.get(0), p2.get(7));
 		pop2.addContact(p2.get(0), p2.get(8));
 		
-		int[] contacts2 = pop2.getContacts(0);
-		System.out.println(Arrays.toString(contacts2));
 		System.out.println();
 		System.out.println();
 		
@@ -174,7 +151,7 @@ public class Population {
 		System.out.println();
 		
 		//testing getGraph
-		System.out.println("===Testing getGraph===");
+		System.out.println("===Testing getGraph & addContact===");
 		System.out.println();
 		System.out.println(pop1.getGraph());
 		System.out.println();
