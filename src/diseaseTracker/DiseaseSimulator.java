@@ -151,8 +151,9 @@ public class DiseaseSimulator {
 			}
 			String distance = path.toString();
 			
-			sb.append("Person id: " + i + "		|	Days infected: " + days + 
-					"	|	Infection Status: " + status + "	|	Path to Patient Zero: " + distance + "\n");
+			sb.append(String.format("Person ID: %-4d |    Days Infected: %-4d |    Infection Status: %-14s |    Path to "
+					+ "Patient Zero: %s%n", i, days, status, distance));
+			
 		}
 		
 		String network = sb.toString();
